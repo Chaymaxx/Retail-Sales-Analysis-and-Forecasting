@@ -1,0 +1,9 @@
+step,rows_before,rows_after,rows_removed,comment
+Raw train.csv,1017209,1017209,0,
+Drop duplicates,1017209,1017209,0,
+"Fix types, validate calendar",1017209,1017209,0,"StateHoliday as text, DayOfWeek checked"
+Remove closed days,1017209,844392,172817,Open = 0
+Remove open days with Sales = 0,844392,844338,54,
+Flag extreme sales (kept),844338,844338,0,508 rows flagged |z| > 4 on log sales
+Merge with store.csv,844338,844338,0,3 missing CompetitionDistance filled with median
+Create features,844338,844338,0,"calendar parts, comp_open_months, Promo2 flags, SpendPerCustomer"
